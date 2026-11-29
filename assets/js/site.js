@@ -249,6 +249,63 @@
     }, { passive: true });
   }
 
+  /* ------------------------------------------------------------------ 29.11 seam round V2 (design-210): process card A flip, card B steps, mobile tabs */
+  var procSec = $('section.process#process');
+  if (procSec && $('[data-pflip]', procSec)) {
+    var pA = $('[data-pflip]', procSec), pFront = $('.pc-front', pA), pBack = $('.pc-back', pA);
+    var pFbtn = $('.pc-frontbtn', pA), pBbtn = $('.pc-backbtn', pA);
+    // focus moves with the card only for keyboard users (e.detail 0), so mouse and touch show no focus ring (design renders d06)
+    var procFlip = function (o, kb) {
+      pA.classList.toggle('open', o); pFbtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if (o) { pFront.setAttribute('inert', ''); pBack.removeAttribute('inert'); if (kb) setTimeout(function () { pBbtn.focus({ preventScroll: true }); }, RM.matches ? 0 : 400); track('process_flip', {}); }
+      else { pBack.setAttribute('inert', ''); pFront.removeAttribute('inert'); if (kb) pFbtn.focus({ preventScroll: true }); }
+    };
+    pFbtn.addEventListener('click', function (e) { procFlip(true, e.detail === 0); });
+    pBbtn.addEventListener('click', function (e) { procFlip(false, e.detail === 0); });
+    pA.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pA.classList.contains('open')) { e.preventDefault(); procFlip(false, true); } });
+    // card B: one step at a time, two arrows
+    var procSteps = $$('.pc-b .pcard', procSec), si = 0;
+    var showStep = function () { procSteps.forEach(function (c, k) { c.classList.toggle('pb-on', k === si); if (k !== si && c.classList.contains('open')) $('.plus', c).click(); }); };
+    $$('.pb-arr button', procSec).forEach(function (b) { b.addEventListener('click', function () { si = (si + (+b.getAttribute('data-d')) + procSteps.length) % procSteps.length; showStep(); }); });
+    // mobile: pill tabs, one card at a time; card A height follows its back text
+    var pTabs = $$('.pn-seg [role=tab]', procSec), pIntro = $('.proc-intro', pA);
+    var fitA = function () {
+      if (MOB.matches && procSec.getAttribute('data-ptab') === '0') pA.style.setProperty('height', Math.max(400, pIntro.offsetHeight + 28 + 96) + 'px', 'important');
+      else pA.style.removeProperty('height');
+    };
+    var setTab = function (k) {
+      procSec.setAttribute('data-ptab', String(k));
+      pTabs.forEach(function (b, j) { b.classList.toggle('on', j === k); b.setAttribute('aria-selected', j === k ? 'true' : 'false'); });
+      fitA();
+    };
+    pTabs.forEach(function (b) { b.addEventListener('click', function () { setTab(+b.getAttribute('data-t')); }); });
+    setTab(0);   // default on arrival: "על התהליך" (Moran 29.11)
+    window.addEventListener('resize', fitA, { passive: true });
+    MOB.addEventListener && MOB.addEventListener('change', fitA);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitA);
+  }
+
+  /* 29.11 persona side arrows (desktop): vertically centered on the info cards, 144 px out from the composition */
+  var pskArrs = $$('.psk-arr');
+  if (pskArrs.length) {
+    pskArrs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = $$('.pseg [role=tab]'), i = 0;
+        t.forEach(function (x, k) { if (x.getAttribute('aria-selected') === 'true') i = k; });
+        i = (i + (+b.getAttribute('data-pd')) + t.length) % t.length; t[i].click();
+      });
+    });
+    var pskPos = function () {
+      var st = $('.pbig-wrap .stage-wrap'), d = $('.pside'); if (!st || !d || !st.offsetParent) return;
+      var S = st.getBoundingClientRect(), D = d.getBoundingClientRect();
+      var cx = window.innerWidth / 2, half = Math.max(Math.abs(D.right - cx), Math.abs(D.left - cx)) + 144, cy = (D.top + D.bottom) / 2;
+      pskArrs.forEach(function (b) { b.style.marginTop = '0'; b.style.top = (cy - S.top - 22) + 'px'; b.style.left = ((b.getAttribute('data-side') === 'left' ? cx - half - 44 : cx + half) - S.left) + 'px'; });
+    };
+    window.addEventListener('load', function () { setTimeout(pskPos, 300); });
+    window.addEventListener('resize', pskPos, { passive: true });
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(pskPos);
+  }
+
   /* ------------------------------------------------------------------ personas */
   var tabsWrap = $('[data-tabs]');
   if (tabsWrap) {
@@ -354,6 +411,25 @@
   }
   carousel($('[data-car]'), $('[data-car-next]'), $('[data-car-prev]'));
   carousel($('[data-fcar]'), $('[data-fcar-next]'), $('[data-fcar-prev]'));
+  /* 29.11 founder carousel page dots, mobile (super-agent-21 option A): follow the scroll, a dot scrolls to its card */
+  (function () {
+    var car = $('[data-fcar]'), dw = $('[data-fdots]'); if (!car || !dw) return;
+    var bs = $$('button', dw), n = bs.length;
+    bs.forEach(function (b, k) {
+      b.addEventListener('click', function () {
+        var max = car.scrollWidth - car.clientWidth, rtl = getComputedStyle(car).direction === 'rtl';
+        car.scrollTo({ left: (rtl ? -1 : 1) * max * k / (n - 1), behavior: RM.matches ? 'auto' : 'smooth' });
+      });
+    });
+    var upd = function () {
+      var max = car.scrollWidth - car.clientWidth, x = Math.abs(car.scrollLeft), i;
+      if (max <= 1) { dw.hidden = true; return; }
+      dw.hidden = false;
+      i = x >= max - 2 ? n - 1 : Math.round(x / (max / (n - 1)));
+      bs.forEach(function (b, k) { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    };
+    car.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd, { passive: true }); upd();
+  })();
 
   /* ------------------------------------------------------------------ pop-ups on <dialog> */
   var lastFocus = null;

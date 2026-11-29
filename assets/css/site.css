@@ -1266,3 +1266,172 @@ dialog.pop.instant::backdrop{opacity:1;transition:none}
   .site-header .menu-btn{grid-column:3;grid-row:1}
   .lsd-menu{--lsd-top:46px;top:var(--lsd-top);inset-inline-start:auto;inset-inline-end:16px}
 }
+
+/* ===== 29.11.2026 seam round V2 (design-210, SEAM_HANDOFF.md V2; design-199 selection). Sketch blocks sk194, skE, skM, skN, skP ported in their order ===== */
+/* id="sk194" */
+/* SKETCH 28.11 design-194: swap backgrounds. personas = turquoise of process; process = lavender persona background with the rings */
+::selection{background:rgba(29,29,31,.13);color:inherit}
+.dark ::selection,.on-dark ::selection,.site-footer ::selection{background:rgba(123,97,255,.55);color:#fff}
+@media (min-width:900px){
+ .personas{background:radial-gradient(50% 45% at 20% 10%,rgba(101,216,211,.55) 0%,transparent 70%),radial-gradient(50% 45% at 85% 95%,rgba(152,228,224,.6) 0%,transparent 70%),var(--t4)}
+ .pbig-wrap{background:none}
+ .pseg{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+ .process{background:url(/assets/img/persona-card-bg.webp) 50% 50%/cover no-repeat,linear-gradient(160deg,#FBFAFE 0%,#FDFCFF 45%,#F8F6FD 100%);overflow:clip}
+ .proc-intro p.dna{color:#6A5FD8}
+
+ .pbig-wrap{margin-top:-28px}
+
+ /* SKETCH C 29.11: process on full lavender, two big glass cards (Robinhood two cards reference) */
+ .process{background:url(/assets/img/persona-card-bg.webp) 50% 50%/cover no-repeat,linear-gradient(160deg,#FBFAFE 0%,#FDFCFF 45%,#F8F6FD 100%)!important;padding:120px 0!important}
+ .process .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1184px;margin:0 auto;padding:0 40px}
+ .process .pc-card{position:relative;height:600px;border-radius:32px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(70,50,140,.04),0 24px 60px rgba(90,70,170,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+ .process .pc-a{perspective:1800px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+ .process .pc-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+ .process .pc-a.open .pc-flip{transform:rotateY(180deg)}
+ .process .pc-face{position:absolute;inset:0;border-radius:32px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(70,50,140,.04),0 24px 60px rgba(90,70,170,.07);-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 56px 80px}
+ .process .pc-back{transform:rotateY(180deg);padding:40px 64px 72px}
+ .process .pc-a h2{padding:0!important;margin:0!important}
+ .process .pc-tag{margin:26px 0 0;max-width:none;font-size:21px;font-weight:700;line-height:1.4;color:#6A5FD8}
+ .process .pc-a .btn{margin-top:40px;display:inline-flex;align-items:center;gap:10px}
+ .process .pc-a .btn svg{width:13px;height:13px}
+ .process .pc-back .proc-intro{max-width:440px;margin:0!important;padding:0!important}
+ .process .pc-back .proc-intro p{font-size:19px;line-height:1.6;color:var(--ink-2)}
+ .process .pc-back .proc-intro p.dna{margin-top:26px!important;font-size:21px;color:#1D1D1F}
+ .process .pc-back .plus{position:absolute;top:24px;left:24px}
+ .process .pc-back .plus svg{transform:rotate(45deg)}
+ .process .pc-b .proc-panel{position:absolute;inset:0;margin:0!important;padding:0!important;background:none!important;border-radius:0!important}
+ .process .pc-b .proc-row{display:block;max-width:none;height:100%;margin:0}
+ .process .pc-b .pcard{display:none;height:100%;background:none;border:0;border-radius:0}
+ .process .pc-b .pcard.pb-on{display:block}
+ .process .pc-b .pcard h3{top:108px;font-size:40px;letter-spacing:-1px}
+ .process .pc-b .pcard .ico{top:200px;width:240px;height:240px;margin-left:-120px}
+ .process .pc-b .pcard .plus{top:24px;left:24px}
+ .process .pc-b .dots{display:none}
+ .pb-nav{position:absolute;left:0;right:0;bottom:40px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;z-index:4}
+ .pb-dots{display:flex;gap:8px}
+ .pb-dots i{width:7px;height:7px;border-radius:50%;background:#1D1D1F;opacity:.22}
+ .pb-dots i.on{opacity:1;width:22px;border-radius:4px}
+ .pb-arr{display:flex;gap:12px}
+ .pb-arr button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.8);border:0;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;color:#1D1D1F}
+ .pb-arr svg{width:11px;height:17px}
+
+ .pbig .geo{transform:translateY(calc(-34px / var(--s,1))) scale(1.12)!important}
+ .pbig .geo circle[fill="#B9B9C2"],.pbig .geo circle[fill="#F3A9AE"]{fill:#29808A;fill-opacity:.85}
+ .pbig .geo circle[stroke]{stroke-opacity:.16}
+ .psk-arr{position:absolute;top:50%;z-index:6;margin-top:-18px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;color:#1D1D1F;cursor:pointer;border:0}
+ .psk-arr:hover{background:#fff}
+ .psk-arr svg{width:11px;height:17px}
+}
+/* id="skE" */
+.process .pc-back{padding:52px 64px 72px}
+.process .pc-back .pc-backbtn{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);margin:0}
+.process .pc-a .btn svg.rot{width:14px;height:14px}
+.pb-nav{justify-content:center}
+.process .pcard .body p,.process .pc-back .proc-intro p{text-wrap:pretty}
+.pbig .geo circle[stroke]{stroke-opacity:.12!important}
+.psk-arr{background:#1D1D1F;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+.psk-arr:hover{background:#000}
+.pbig-wrap{overflow:visible!important}
+.personas h2,.personas .btn:not(.who),.personas .pseg{position:relative;z-index:3}
+.process .pc-b .pcard.open h3{top:40px;right:128px;left:auto;font-size:32px;letter-spacing:-.6px;text-align:right}
+.process .pc-b .pcard.open .ico{top:28px;right:64px;left:auto;width:52px;height:52px;margin-left:0}
+.process .pc-b .pcard .body{top:116px;right:64px;left:64px;bottom:100px;overflow:auto;font-size:17.5px;line-height:1.62}
+/* id="skM" */
+/* SKETCH 29.11 mobile seam round */
+@media (max-width:899px){
+ .personas{background:radial-gradient(80% 30% at 20% 10%,rgba(101,216,211,.55) 0%,transparent 70%),radial-gradient(80% 30% at 85% 95%,rgba(152,228,224,.6) 0%,transparent 70%),var(--t4)}
+ .pcardm .who{background:rgba(255,255,255,.6);color:#1D1D1F;box-shadow:inset 0 0 0 1.3px #1D1D1F}
+ .pcardm .geo circle[fill="#B9B9C2"],.pcardm .geo circle[fill="#F3A9AE"]{fill:#29808A;fill-opacity:.85}
+ .process{background:url(/assets/img/persona-card-bg.webp) 50% 50%/cover no-repeat,linear-gradient(160deg,#FBFAFE 0%,#FDFCFF 45%,#F8F6FD 100%)!important;padding:72px 0!important}
+ .process h2{padding:0!important}
+ .process .pc-grid{display:flex;flex-direction:column;gap:16px;padding:0 16px}
+ .process .pc-card{position:relative;height:552px;border-radius:28px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(70,50,140,.04),0 16px 40px rgba(90,70,170,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+ .process .pc-a{perspective:1400px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+ .process .pc-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+ .process .pc-a.open .pc-flip{transform:rotateY(180deg)}
+ .process .pc-face{position:absolute;inset:0;border-radius:28px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(70,50,140,.04),0 16px 40px rgba(90,70,170,.07);-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 56px}
+ .process .pc-back{transform:rotateY(180deg);padding:28px 26px 96px}
+ .process .pc-tag{margin:20px 0 0;font-size:18px;font-weight:700;line-height:1.4;color:#6A5FD8}
+ .process .pc-a .btn{margin-top:32px;display:inline-flex;align-items:center;gap:10px}
+ .process .pc-a .btn svg{width:13px;height:13px}
+ .process .pc-back .proc-intro{max-width:none;margin:0!important;padding:0!important}
+ .process .pc-back .proc-intro p{font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+ .process .pc-back .proc-intro p.dna{margin-top:18px!important;font-size:18px;color:#1D1D1F}
+ .process .pc-back .pc-backbtn{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);margin:0}
+ .process .pc-b .proc-panel{position:absolute;inset:0;margin:0!important;padding:0!important;background:none!important;border-radius:0!important}
+ .process .pc-b .proc-row{display:block;max-width:none;height:100%;margin:0;padding:0;overflow:visible}
+ .process .pc-b .pcard{display:none;width:auto;height:100%;min-height:0;background:none;border:0;border-radius:0;flex:none}
+ .process .pc-b .pcard.pb-on{display:block}
+ .process .pc-b .pcard h3{top:84px;font-size:32px;letter-spacing:-.7px}
+ .process .pc-b .pcard .ico{top:150px;width:200px;height:200px;margin-left:-100px}
+ .process .pc-b .pcard .plus{top:20px;left:20px}
+ .process .pc-b .dots{display:none}
+ .process .pb-nav{position:absolute;left:0;right:0;bottom:24px;display:flex;align-items:center;justify-content:center;padding:0 24px;z-index:4}
+ .pb-arr{display:flex;gap:12px}
+ .pb-arr button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.8);border:0;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;color:#1D1D1F}
+ .pb-arr svg{width:11px;height:17px}
+ .process .pc-b .pcard.open h3{top:32px;right:84px;left:auto;font-size:26px;letter-spacing:-.5px;text-align:right}
+ .process .pc-b .pcard.open .ico{top:22px;right:26px;left:auto;width:44px;height:44px;margin-left:0}
+ .process .pc-b .pcard .body{position:absolute;top:92px;right:26px;left:26px;bottom:88px;max-height:none;padding:0;overflow:auto;font-size:15.5px;line-height:1.55}
+ .process .pc-b .pcard .body p{text-wrap:pretty}
+}
+/* id="skN" */
+/* SKETCH 29.11 mobile seam round 2 (point edit on skM) */
+@media (max-width:899px){
+ /* personas: persona block inside a white glass card, heading stays on turquoise */
+ .personas{padding-bottom:84px!important}
+ .pcardm{width:auto!important;max-width:none!important;margin:24px 16px 0!important;height:610px!important;border-radius:28px!important;background:rgba(255,255,255,.42)!important;border:1px solid #fff!important;box-shadow:0 1px 2px rgba(20,90,90,.04),0 16px 40px rgba(20,90,90,.08)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .pcardm .figm{top:84px}
+ .pcardm .who{top:159px}
+ .pcardm .back{border-radius:28px}
+ .parr{margin-top:-88px!important;padding-bottom:0!important}
+ .personas .pmob{padding-bottom:0}
+ /* process: heading on lavender, pill tabs (why_nav_r2 .seg), one card sized to content */
+ .pn-seg{display:flex;width:max-content;margin:28px auto 16px;background:rgba(255,255,255,.7);border:1px solid #E2E0E6;border-radius:999px;padding:4px;gap:4px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+ .pn-seg button{font:500 14px Heebo,Arial,sans-serif;padding:8px 18px;border-radius:999px;color:#6E6E73;background:none;border:0;white-space:nowrap;transition:none}
+ .pn-seg button.on{background:#fff;color:#1D1D1F;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+ .pn-seg{background:rgba(29,29,31,.06)!important;border-color:transparent!important}
+ .process .pc-grid{display:block!important}
+ .process .pc-card[hidden]{display:none!important}
+ .process .pc-card{height:auto!important}
+ /* tab 1: card A keeps the desktop flip (front heading, line, black pill; back text with "חזרה"), height set from the back text */
+ .process .pc-a .pc-front{padding:40px 26px!important}
+ /* tab 2: steps card, closed 400 with heading and circles centered between top and arrows */
+ .process .pc-b .proc-panel,.process .pc-b .proc-row{position:relative!important;inset:auto!important;height:auto!important}
+ .process .pc-b .pcard.pb-on{height:400px!important}
+ .process .pc-b .pcard h3{top:48px!important}
+ .process .pc-b .pcard .ico{top:104px!important;width:180px!important;height:180px!important;margin-left:-90px!important}
+ .process .pc-b .pcard.open{height:auto!important}
+ .process .pc-b .pcard.open h3{top:32px!important}
+ .process .pc-b .pcard.open .ico{top:22px!important;width:44px!important;height:44px!important;margin-left:0!important}
+ .process .pc-b .pcard.open .body{position:relative!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;padding:92px 26px 92px!important;overflow:visible!important}
+}
+/* id="skP" */
+/* SKETCH 29.11 founder carousel scroll cue, option A (dots replace the arrows), mobile only */
+@media (max-width:899px){
+ .fo-nav{display:none!important}
+ .fo-dots{display:flex;justify-content:center;gap:0;padding:14px 0 0;direction:rtl}
+ .fo-dots button{width:22px;height:24px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+ .fo-dots button i{display:block;width:6px;height:6px;border-radius:3px;background:#C7C7CC;transition:width .25s ease,background-color .25s ease}
+ .fo-dots button.on i{width:18px;background:#1D1D1F}
+ .fo-dots button:focus-visible{outline:2px solid #1D1D1F;outline-offset:2px;border-radius:6px}
+}
+@media (min-width:900px){.fo-dots{display:none}}
+@media (prefers-reduced-motion:reduce){.fo-dots button i{transition:none}}
+/* 29.11 build glue (markup is static now, not built by the sketch scripts) */
+.pbig-wrap .stage-wrap{position:relative}
+.fo-dots[hidden]{display:none!important}
+@media (min-width:900px){.pn-seg{display:none}}
+@media (max-width:899px){
+ .process[data-ptab="0"] .pc-b,.process[data-ptab="1"] .pc-a{display:none!important}
+ .psk-arr{display:none}
+}
+.process .pc-a .btn:focus-visible{outline:2px solid #1D1D1F;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+ .process .pc-flip{transition:none}
+ .process .pc-a.open .pc-flip{transform:none}
+ .process .pc-face{transition:opacity .3s ease}
+ .process .pc-back{transform:none;opacity:0}
+ .process .pc-a.open .pc-back{opacity:1}
+ .process .pc-a.open .pc-front{opacity:0}
+}

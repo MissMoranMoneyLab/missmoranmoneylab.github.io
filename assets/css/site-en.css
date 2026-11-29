@@ -97,3 +97,16 @@ html[lang="en"] .flow[data-flow="m"] .tagp[data-k="know"],html[lang="en"] .flow[
 
 /* 28.11 switcher menu on English pages: the English row in Inter (already loaded here) */
 html[lang="en"] .lsd-menu a[lang=en]{font-family:Inter,Arial,sans-serif;font-size:14px}
+
+
+/* 29.11 seam round V2, English mirror (card A sits left by itself in LTR) */
+html[lang="en"] .process .pc-b .pcard .plus{left:auto;right:24px}
+html[lang="en"] .process .pc-b .pcard.open h3{right:auto;left:128px;text-align:left}
+html[lang="en"] .process .pc-b .pcard.open .ico{right:auto;left:64px}
+html[lang="en"] .pn-seg button{font-family:Inter,Arial,sans-serif}
+html[lang="en"] .fo-dots{direction:ltr}
+@media (max-width:899px){
+ html[lang="en"] .process .pc-b .pcard .plus{left:auto;right:20px}
+ html[lang="en"] .process .pc-b .pcard.open h3{right:auto;left:84px}
+ html[lang="en"] .process .pc-b .pcard.open .ico{right:auto!important;left:26px}
+}

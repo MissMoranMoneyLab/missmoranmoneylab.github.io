@@ -1435,3 +1435,8 @@ dialog.pop.instant::backdrop{opacity:1;transition:none}
  .process .pc-a.open .pc-back{opacity:1}
  .process .pc-a.open .pc-front{opacity:0}
 }
+
+/* 02.12.2026 persona tag card grows with its text instead of the footer covering the quote (both languages) */
+.ptag{height:auto;min-height:392px}
+.ptag .in{position:relative;top:auto;right:auto;bottom:auto;left:auto;margin:0 24px;padding:66px 0 18px;min-height:392px;box-sizing:border-box}
+.ptag .quote{margin-bottom:12px}

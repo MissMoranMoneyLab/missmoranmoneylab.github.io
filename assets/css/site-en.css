@@ -137,3 +137,6 @@ html[lang="en"] .fo-dots{direction:ltr}
 html[lang="en"] .fo-pod .lb b{white-space:normal;text-wrap:balance}
 html[lang="en"] .fo-pod .btn{white-space:normal;height:auto;min-height:40px;padding:9px 18px;line-height:1.25;text-align:center;max-width:100%;text-wrap:balance}
 html[lang="en"] .particip .sub{text-wrap:balance}
+
+/* 02.12.2026 podcast button on one line (replaces the two-line wrap of design-212 item 5) */
+@media (min-width:1200px){html[lang="en"] .fo-pod .btn{white-space:nowrap;height:40px;min-height:0;padding:0 16px;font-size:14px;line-height:1;text-wrap:nowrap}}

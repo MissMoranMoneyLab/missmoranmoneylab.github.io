@@ -137,3 +137,14 @@ html[lang="en"] .fo-dots{direction:ltr}
 html[lang="en"] .fo-pod .lb b{white-space:normal;text-wrap:balance}
 html[lang="en"] .fo-pod .btn{white-space:normal;height:auto;min-height:40px;padding:9px 18px;line-height:1.25;text-align:center;max-width:100%;text-wrap:balance}
 html[lang="en"] .particip .sub{text-wrap:balance}
+
+/* 17.12.2026 English QA (phone first): "About this persona" is about three times longer than "מי היא", so beside the
+   sculpture it covered her face (iPhone 13, Pixel 7, 744). On phones and tablets it now sits under the persona name, clear of the figure. */
+@media (max-width:899px){
+  html[lang="en"] .pcardm .who{left:22px;right:auto;top:60px;font-size:12px;padding:6px 11px}
+}
+/* 17.12.2026: on narrow phones (320 to 389 px, iPhone SE and mini) the longer English persona names ran into the ML tag or wrapped */
+@media (max-width:389px){
+  html[lang="en"] .pcardm .name{font-size:14.5px;top:25px;white-space:nowrap}
+}
+@media (max-width:359px){html[lang="en"] .pcardm .name{font-size:13.5px}}

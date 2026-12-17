@@ -171,3 +171,15 @@ html[lang="en"] .particip .sub{text-wrap:balance}
 @media (max-width:359px){html[lang="en"] .hero .hbtns{flex-wrap:wrap}}
 /* desktop personas title: two lines like the Hebrew */
 @media (min-width:900px){html[lang="en"] .personas h2{max-width:1100px}}
+
+/* 17.12.2026 (Moran, iPhone Safari screenshot): in the mobile research diagram the button sat on top of the three pills and the pills ran
+   edge to edge. Title on two lines like the Hebrew, text block back up, slimmer pills with air between them. Overrides the 30.11 positions. */
+@media (max-width:899px){
+  html[lang="en"] .story .stage-wrap.m h2{font-size:29px}
+  html[lang="en"] .story .stage-wrap.m .sub{top:142px}
+  html[lang="en"] .story .stage-wrap.m .pillrow{top:232px}
+  html[lang="en"] .story .stage-wrap.m .brain{top:214px}
+  html[lang="en"] .flow[data-flow="m"] .tagp[data-k="know"],html[lang="en"] .flow[data-flow="m"] .tagp[data-k="feel"],html[lang="en"] .flow[data-flow="m"] .tagp[data-k="dec"]{font-size:15px!important;padding:6px 14px!important}
+  html[lang="en"] .flow[data-flow="m"] .tagp[data-k="know"]{left:73px!important}
+  html[lang="en"] .flow[data-flow="m"] .tagp[data-k="dec"]{left:318px!important}
+}

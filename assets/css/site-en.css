@@ -148,3 +148,26 @@ html[lang="en"] .particip .sub{text-wrap:balance}
   html[lang="en"] .pcardm .name{font-size:14.5px;top:25px;white-space:nowrap}
 }
 @media (max-width:359px){html[lang="en"] .pcardm .name{font-size:13.5px}}
+
+/* 17.12.2026 parity with the Hebrew persona card (desktop and tablet stage): English names wrap to two lines, so the quote box
+   ran into the brand strip, and long profile labels wrapped. Tighter name, description and quote spacing; labels on one line. */
+@media (min-width:900px){
+  html[lang="en"] .ptag .name{font-size:26px;line-height:1.04;letter-spacing:-.6px;padding:14px 0 8px}
+  html[lang="en"] .ptag .desc{font-size:14px;line-height:1.4;padding:6px 0 10px}
+  html[lang="en"] .ptag .quote{padding:16px 20px;font-size:15px}
+  html[lang="en"] .pside .mr .t{font-size:13.5px;white-space:nowrap}
+  html[lang="en"] .pside .mr{column-gap:10px}
+}
+
+/* 17.12.2026 parity with Hebrew, line length (Moran: English runs longer; the copy itself goes to marketing, see board longTexts1712) */
+@media (max-width:899px){
+  /* the two hero buttons sit on one row like the Hebrew ones */
+  html[lang="en"] .hero .hbtns{flex-wrap:nowrap;gap:8px}
+  html[lang="en"] .hero .hbtns .btn{font-size:14.5px;padding-left:16px;padding-right:16px;white-space:nowrap}
+  /* participation title: two lines like the Hebrew instead of three */
+  html[lang="en"] .particip h2{font-size:29px}
+}
+@media (max-width:389px){html[lang="en"] .hero .hbtns .btn{font-size:13.5px;padding-left:13px;padding-right:13px}}
+@media (max-width:359px){html[lang="en"] .hero .hbtns{flex-wrap:wrap}}
+/* desktop personas title: two lines like the Hebrew */
+@media (min-width:900px){html[lang="en"] .personas h2{max-width:1100px}}

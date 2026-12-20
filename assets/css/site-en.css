@@ -137,3 +137,49 @@ html[lang="en"] .fo-dots{direction:ltr}
 html[lang="en"] .fo-pod .lb b{white-space:normal;text-wrap:balance}
 html[lang="en"] .fo-pod .btn{white-space:normal;height:auto;min-height:40px;padding:9px 18px;line-height:1.25;text-align:center;max-width:100%;text-wrap:balance}
 html[lang="en"] .particip .sub{text-wrap:balance}
+
+/* 17.12.2026 English QA (phone first): "About this persona" is about three times longer than "מי היא", so beside the
+   sculpture it covered her face (iPhone 13, Pixel 7, 744). On phones and tablets it now sits under the persona name, clear of the figure. */
+@media (max-width:899px){
+  html[lang="en"] .pcardm .who{left:22px;right:auto;top:60px;font-size:12px;padding:6px 11px}
+}
+/* 17.12.2026: on narrow phones (320 to 389 px, iPhone SE and mini) the longer English persona names ran into the ML tag or wrapped */
+@media (max-width:389px){
+  html[lang="en"] .pcardm .name{font-size:14.5px;top:25px;white-space:nowrap}
+}
+@media (max-width:359px){html[lang="en"] .pcardm .name{font-size:13.5px}}
+
+/* 17.12.2026 parity with the Hebrew persona card (desktop and tablet stage): English names wrap to two lines, so the quote box
+   ran into the brand strip, and long profile labels wrapped. Tighter name, description and quote spacing; labels on one line. */
+@media (min-width:900px){
+  html[lang="en"] .ptag .name{font-size:26px;line-height:1.04;letter-spacing:-.6px;padding:14px 0 8px}
+  html[lang="en"] .ptag .desc{font-size:14px;line-height:1.4;padding:6px 0 10px}
+  html[lang="en"] .ptag .quote{padding:16px 20px;font-size:15px}
+  html[lang="en"] .pside .mr .t{font-size:13.5px;white-space:nowrap}
+  html[lang="en"] .pside .mr{column-gap:10px}
+}
+
+/* 17.12.2026 parity with Hebrew, line length (Moran: English runs longer; the copy itself goes to marketing, see board longTexts1712) */
+@media (max-width:899px){
+  /* the two hero buttons sit on one row like the Hebrew ones */
+  html[lang="en"] .hero .hbtns{flex-wrap:nowrap;gap:8px}
+  html[lang="en"] .hero .hbtns .btn{font-size:14.5px;padding-left:16px;padding-right:16px;white-space:nowrap}
+  /* participation title: two lines like the Hebrew instead of three */
+  html[lang="en"] .particip h2{font-size:29px}
+}
+@media (max-width:389px){html[lang="en"] .hero .hbtns .btn{font-size:13.5px;padding-left:13px;padding-right:13px}}
+@media (max-width:359px){html[lang="en"] .hero .hbtns{flex-wrap:wrap}}
+/* desktop personas title: two lines like the Hebrew */
+@media (min-width:900px){html[lang="en"] .personas h2{max-width:1100px}}
+
+/* 17.12.2026 (Moran, iPhone Safari screenshot): in the mobile research diagram the button sat on top of the three pills and the pills ran
+   edge to edge. Title on two lines like the Hebrew, text block back up, slimmer pills with air between them. Overrides the 30.11 positions. */
+@media (max-width:899px){
+  html[lang="en"] .story .stage-wrap.m h2{font-size:29px}
+  html[lang="en"] .story .stage-wrap.m .sub{top:142px}
+  html[lang="en"] .story .stage-wrap.m .pillrow{top:232px}
+  html[lang="en"] .story .stage-wrap.m .brain{top:214px}
+  html[lang="en"] .flow[data-flow="m"] .tagp[data-k="know"],html[lang="en"] .flow[data-flow="m"] .tagp[data-k="feel"],html[lang="en"] .flow[data-flow="m"] .tagp[data-k="dec"]{font-size:15px!important;padding:6px 14px!important}
+  html[lang="en"] .flow[data-flow="m"] .tagp[data-k="know"]{left:73px!important}
+  html[lang="en"] .flow[data-flow="m"] .tagp[data-k="dec"]{left:318px!important}
+}

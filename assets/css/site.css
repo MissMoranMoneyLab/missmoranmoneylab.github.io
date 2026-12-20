@@ -1435,3 +1435,7 @@ dialog.pop.instant::backdrop{opacity:1;transition:none}
  .process .pc-a.open .pc-back{opacity:1}
  .process .pc-a.open .pc-front{opacity:0}
 }
+
+/* 17.12.2026 iPhone: Safari zooms the page in when a field under 16px is tapped, and while zoomed the fixed menu bar no longer stays at the top.
+   Fields are 16px on phones and tablets, both languages. */
+@media (max-width:899px){.fld input,.fld textarea,.fld select,.qform textarea{font-size:16px}}

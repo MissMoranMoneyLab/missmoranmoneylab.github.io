@@ -20,7 +20,10 @@
       // quotes wall: form "קיר הציטוטים – אתר" into the main sheet (19.11.2026)
       quote:      { action: 'https://docs.google.com/forms/d/e/1FAIpQLScr_P4K8X3MQPCxCDuTHpzTxyDm5FWOZLZQWADfEtr6ciLTdg/formResponse', consentValue: 'מסכימה', fields: { quote: 'entry.1805802269', consent: 'entry.1807369132' } },
       // Brevo form "דוח המעבדה – אתר", list "דוח המעבדה", double opt-in, confirm page redirects to cherrixlabs.com
-      report:     { action: 'https://48fee61e.sibforms.com/serve/MUIFAFEY49P015n7Mc4Kr4ZxR6ZoRzUh5oMsltJknmPEMq3Fw0axg-pyownl2zTOrCsmNlhvrxzkxvRF_d0dd7o1iw1UgUOM8Fh0jf4smhjfiOUjgzqj2kMMZIoBhBbp24ympSQFEIzP1CxqmT1nIRmnl-GYgmG6DsjQpNCY3RJGZOpPEtPq3972D2iuGWvbWkE5Jaoxj2cBwv0hrA==', brevo: true, fields: { email: 'EMAIL', name: 'FIRSTNAME' } }
+      report:     { action: 'https://48fee61e.sibforms.com/serve/MUIFAFEY49P015n7Mc4Kr4ZxR6ZoRzUh5oMsltJknmPEMq3Fw0axg-pyownl2zTOrCsmNlhvrxzkxvRF_d0dd7o1iw1UgUOM8Fh0jf4smhjfiOUjgzqj2kMMZIoBhBbp24ympSQFEIzP1CxqmT1nIRmnl-GYgmG6DsjQpNCY3RJGZOpPEtPq3972D2iuGWvbWkE5Jaoxj2cBwv0hrA==', brevo: true, fields: { email: 'EMAIL', name: 'FIRSTNAME' } },
+      // 20.12.2026 English report sign-up: paste here the action URL of an English Brevo form (English double opt-in email, confirm page /en/).
+      // Empty = /en/ keeps using the Hebrew form above, as before. Steps: black-box agents/web-developer/docs/EN_ACCOUNTS_SETUP_2026-12-20.md
+      reportEn:   { action: '', brevo: true, locale: 'en', fields: { email: 'EMAIL', name: 'FIRSTNAME' } },
     },
     videos: {
       // hero loops: approved by Moran 15.11.2026 (12 s seamless, 30 fps)
@@ -37,6 +40,8 @@
   };
 
   var doc = document, root = doc.documentElement;
+  // 20.12.2026: GitHub Pages has one 404 page (Hebrew); a missing address under /en/ goes to the English one
+  if (doc.querySelector('[data-404]') && /^\/en(\/|$)/.test(location.pathname)) { location.replace('/en/404/'); return; }
   /* 27.11.2026 English site: user-visible strings per language (same keys), chosen by <html lang>.
      Payloads, IDs, consent values and event names do not change with the language. */
   var LANG = root.lang === 'en' ? 'en' : 'he', RTL = LANG === 'he', HOME = LANG === 'en' ? '/en/' : '/';
@@ -575,6 +580,7 @@
   }
   function send(key, form) {
     var conf = CONFIG.forms[key] || {}, fd = new FormData(form), out = new FormData();
+    if (LANG === 'en' && CONFIG.forms[key + 'En'] && CONFIG.forms[key + 'En'].action) conf = CONFIG.forms[key + 'En'];   // English twin form, when connected
     if (!conf.action) return Promise.reject(new Error('form "' + key + '" is not connected yet (CONFIG.forms)'));
     Object.keys(conf.fields).forEach(function (k) {
       var target = conf.fields[k]; if (!target) return;
@@ -582,7 +588,7 @@
     });
     if (conf.brevo) {
       // Brevo answers CORS with JSON {success:true|false} (checked 15.11.2026 from cherrixlabs.com), so this is a real confirmation
-      out.append('email_address_check', ''); out.append('locale', 'he');
+      out.append('email_address_check', ''); out.append('locale', conf.locale || 'he');
       return fetch(conf.action + '?isAjax=1', { method: 'POST', body: out })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (j) { if (!j || j.success !== true) throw new Error('brevo: ' + JSON.stringify((j && j.errors) || j)); });

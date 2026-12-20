@@ -819,7 +819,7 @@
     var qf = $('[data-form=quote]');
     if (qf) {
       var ta = $('textarea', qf), cnt = $('[data-count]', qf), cb = $('input[type=checkbox]', qf), sb = $('[type=submit]', qf);
-      var upd = function () { cnt.textContent = ta.value.length + '/200'; sb.disabled = !cb.checked; };
+      var upd = function () { cnt.textContent = ta.value.length + '/500'; sb.disabled = !cb.checked; };
       ta.addEventListener('input', upd); cb.addEventListener('change', upd); upd();
       qf.addEventListener('reset', function () { setTimeout(upd, 0); });
     }

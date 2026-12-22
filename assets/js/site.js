@@ -731,6 +731,8 @@
   var wall = $('[data-wall]');
   if (wall) {
     var cards = $$('.wcard', wall), LS = 'ml-hearts';
+    // long quotes (over 300 characters) get the smaller text size (.wcard.long in site.css)
+    cards.forEach(function (c) { var q = $('.q', c); if (q && q.textContent.trim().length > 300) c.classList.add('long'); });
     var mine = {}; try { mine = JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) {}
     var fmt = function (n) { return n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.0', '') + 'K' : String(n); };
     var setHeart = function (btn, on, n) {

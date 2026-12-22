@@ -608,6 +608,8 @@ dialog.pop.closing .card{opacity:0;transform:translateY(8px);transition-duration
 .wcard>*{position:relative;z-index:1}
 .wcard .lg{width:46px;height:46px}
 .wcard .q{margin:0;font-size:21px;font-weight:400;line-height:1.55;text-wrap:pretty}
+/* long quotes (over 300 characters, Moran 22.12.2026): smaller text so the full story fits a normal card height */
+.wcard.long .q{font-size:17px}
 .wcard .bot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
 .wcard .pill{white-space:nowrap;font-size:12.5px;font-weight:500;border:1px solid rgba(29,29,31,.35);border-radius:999px;padding:4px 11px}
 .heart{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);border:1px solid rgba(29,29,31,.12);border-radius:999px;padding:5px 11px;font-family:Chivo,Arial,sans-serif;font-size:13px;direction:ltr;min-height:30px;position:relative;transition:background-color .15s ease,color .15s ease}
@@ -632,6 +634,7 @@ dialog.pop.closing .card{opacity:0;transform:translateY(8px);transition-duration
   .wcard{margin-bottom:20px;padding:32px 28px;gap:22px}
   .wcard .lg{width:40px;height:40px}
   .wcard .q{font-size:18px}
+  .wcard.long .q{font-size:15px}
 }
 .fld input[type=email]{direction:ltr;text-align:right}
 .btn.soon{cursor:default;pointer-events:none}

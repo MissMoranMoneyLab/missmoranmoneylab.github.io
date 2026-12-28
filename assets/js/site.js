@@ -638,9 +638,14 @@
       if ($('.hp', form).value) return;                 // spam trap filled: silently ignore
       if (!validate(form)) return;
       btn.disabled = true; form.setAttribute('aria-busy', 'true');
+      var upd = $('[name=updates]', form), wantUpd = !!(upd && upd.checked);
       send(key, form).then(function () {
+        // 25.12.2026 (Moran): every sign-up form offers the lab updates (the monthly report). Ticked = a second, separate
+        // sign-up to the Brevo report list (double opt-in). A Brevo failure never fails the main form.
+        if (wantUpd && key !== 'report') return send('report', form).catch(function (e) { if (window.console) console.warn('[lab] updates:', e.message); });
+      }).then(function () {
         if (key === 'quote' && quoteDone(form)) { track('form_submit', { form_name: key }); return; }
-        msg.className = 'form-msg ok'; msg.textContent = msg.getAttribute('data-ok'); form.reset();
+        msg.className = 'form-msg ok'; msg.textContent = msg.getAttribute('data-ok') + (wantUpd && key !== 'report' ? ' ' + (RTL ? 'לעדכונים: שלחנו לך מייל לאישור ההרשמה.' : 'For the updates: we sent you an email to confirm.') : ''); form.reset();
         track('form_submit', { form_name: key });
       }).catch(function (err) {
         if (window.console) console.warn('[lab]', err.message);

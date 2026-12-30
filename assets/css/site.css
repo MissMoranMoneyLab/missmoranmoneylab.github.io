@@ -797,6 +797,7 @@ html,body{overflow-x:hidden}
 .site-footer .fld input:focus,.site-footer .fld textarea:focus{border-color:#A1A1A6;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
 .site-footer .cform .btn{background:#fff;color:#1D1D1F}
 .site-footer .cform .btn:hover{background:#E8E8ED}
+.site-footer .chk{color:#D2D2D7}
 .site-footer .form-msg{color:#D2D2D7}
 .site-footer .fb{border-top-color:#2C2B2F;color:#8E8E93}
 .site-footer .fb .l a,.site-footer .fb .l button{color:#A1A1A6}
